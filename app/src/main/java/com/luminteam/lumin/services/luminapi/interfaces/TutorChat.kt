@@ -5,7 +5,6 @@ import com.luminteam.lumin.services.luminapi.dto.AITutorChatResponse
 
 interface TutorChat {
     suspend fun sendMessage(
-        jwt: String,
         aiTutorChatRequest: AITutorChatRequest
     ): AITutorChatResponse
 }

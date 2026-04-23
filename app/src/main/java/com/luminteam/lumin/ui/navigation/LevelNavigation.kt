@@ -358,10 +358,11 @@ fun LevelNavigation(
                     contentViewModel.sections.collectAsStateWithLifecycle().value.sections[currentAppContentState.currentSectionId]!!.name
 
                 AiChatScreen(
-                    userViewModel = userViewModel,
                     aiChatViewModel = aiChatViewModel,
                     levelName = levelName,
-                    sectionName = sectionName
+                    sectionName = sectionName,
+                    username = userViewModel.currentUserData.collectAsStateWithLifecycle().value.username,
+                    age = userViewModel.currentUserData.collectAsStateWithLifecycle().value.age,
                 )
             }
             entry<AiFeedbackChatScreen> {

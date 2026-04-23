@@ -30,7 +30,6 @@ import com.luminteam.lumin.ui.viewmodels.AIChatViewModel
 import com.luminteam.lumin.ui.viewmodels.ContentViewModel
 import com.luminteam.lumin.ui.viewmodels.LevelNavigationViewModel
 import com.luminteam.lumin.ui.viewmodels.SettingsViewModel
-import com.luminteam.lumin.ui.viewmodels.SignInViewModel
 import com.luminteam.lumin.ui.viewmodels.UserViewModel
 import com.luminteam.lumin.util.sound.SoundManager
 import com.luminteam.lumin.util.vibration.VibrationManager
@@ -80,10 +79,6 @@ class MainActivity : ComponentActivity() {
                 LuminTheme {
                     // Aca instancias los viewModels
 
-                    val signInViewModel: SignInViewModel = viewModel(
-                        factory = SignInViewModel.provideFactory(loginRepository)
-                    )
-
                     val userViewModel: UserViewModel = viewModel(
                         factory = UserViewModel.provideFactory(
                             loginRepository
@@ -117,7 +112,6 @@ class MainActivity : ComponentActivity() {
                     if (isReady) {
                         MainNavigation(
                             initialToken = initialToken,
-                            signInViewModel = signInViewModel,
                             userViewModel = userViewModel,
                             settingsViewModel = settingsViewModel,
                             contentViewModel = contentViewModel,

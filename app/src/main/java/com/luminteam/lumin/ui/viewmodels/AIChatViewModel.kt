@@ -44,10 +44,7 @@ class AIChatViewModel(private val loginRepository: LoginRepository) : ViewModel(
 
     // for feedback chat
     suspend fun fetchTutorMessage(aiTutorChatRequest: AITutorChatRequest) {
-        val jwt = loginRepository.jwt.first()
-
-        val chatResult =
-            tutorChatRepository.sendMessage(jwt = jwt, aiTutorChatRequest = aiTutorChatRequest)
+        val chatResult = tutorChatRepository.sendMessage(aiTutorChatRequest = aiTutorChatRequest)
 
         Log.d("revision", chatResult.toString())
 
